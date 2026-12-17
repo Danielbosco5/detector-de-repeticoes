@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Identifique pares de textos quase repetidos antes de separar os dados de treino e avaliação.">
+  <title>Detector de Repetições · Daniel Bosco</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="analise.js"></script>
+  <script defer src="interface.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="https://github.com/Danielbosco5" class="brand"><i aria-hidden="true"></i>Daniel Bosco</a>
+      <a class="source" href="https://github.com/Danielbosco5/detector-de-repeticoes">Código no GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <small>Curadoria de textos</small>
+        <h1>Detector de Repetições</h1>
+        <p>Identifique pares de textos quase repetidos antes de separar os dados de treino e avaliação.</p>
+      </div>
+      <button id="download" class="light">Baixar resultado ↓</button>
+    </div>
+    <div class="grid">
+      <section class="input">
+        <div class="row">
+          <h2><label for="data">Entrada JSON</label></h2>
+          <button class="link" id="restore">Restaurar exemplo</button>
+        </div>
+        <p>Escolha o tamanho dos grupos de palavras e o limiar de similaridade entre 0 e 1.</p>
+        <textarea id="data" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="error"></textarea>
+        <div id="error" role="alert"></div>
+        <div class="row actions">
+          <input type="file" id="file" accept=".json,application/json" hidden>
+          <button class="light" id="import">Abrir arquivo</button>
+          <button id="run">Analisar →</button>
+        </div>
+        <p class="privacy">Cálculo local no navegador · Ctrl + Enter para analisar</p>
+      </section>
+      <div class="result">
+        <div id="metrics" aria-live="polite"></div>
+        <section>
+          <div class="row">
+            <h2>Pares com maior sobreposição</h2>
+            <span id="status" role="status"></span>
+          </div>
+          <div id="chart"></div>
+          <div class="scroll"><table></table></div>
+          <p class="note">A comparação usa palavras consecutivas. O relatório indica candidatos para revisão e preserva os textos originais na entrada.</p>
+        </section>
+      </div>
+    </div>
+    <footer>Exemplo com dados fictícios &nbsp; · &nbsp; <a href="https://github.com/Danielbosco5/detector-de-repeticoes#como-funciona">Como funciona ↗</a></footer>
+  </main>
+</body>
+</html>
